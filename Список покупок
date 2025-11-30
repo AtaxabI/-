@@ -1,0 +1,19 @@
+listItems = ['Молоко', 'Хлеб', 'Яблоки', 'Черный перец', 'Стейк']
+myList = []
+def add_to_shopping_list(product, quantity):
+    myList.append([product, str(quantity)])  
+    print(myList)
+while True:
+    product = input("Введите название продукта (или 'Stop' для выхода): ").strip()  
+    if product.lower() == 'stop':
+        break
+    if product.lower() in map(str.lower, listItems):
+        while True:
+            quantity = input("Введите количество: ")
+            if quantity.isdigit():  # Проверка на целое число
+                add_to_shopping_list(product, quantity)
+                break
+            else:
+                print("Нужно ввести число!")
+    else:
+        print("Элемента нет в списке")
